@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --cyan: #00f0ff;
+    --cyan-glow: rgba(0, 240, 255, 0.4);
+    --red: #ff2a5f;
+    --red-glow: rgba(255, 42, 95, 0.4);
+    --gold: #ffd700;
+    --gold-glow: rgba(255, 215, 0, 0.4);
+    --dark-bg: #09090e;
+    --panel-bg: rgba(18, 18, 28, 0.7);
+    --border-glow: rgba(255, 255, 255, 0.08);
+    --text-main: #f0f0f5;
+    --text-muted: #8a8a9e;
+  }
+
+  body, html, #root {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--dark-bg);
+    font-family: 'Outfit', 'Inter', sans-serif;
+    color: var(--text-main);
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
+
+/* Custom styles for our game UI */
+.glass-panel {
+  background: var(--panel-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glow);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+@keyframes titleGlow {
+  0% { filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.3)); }
+  100% { filter: drop-shadow(0 0 25px rgba(255, 42, 95, 0.4)); }
+}
+
+.animate-title-glow {
+  animation: titleGlow 4s infinite alternate;
+}
