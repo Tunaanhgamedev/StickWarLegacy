@@ -782,22 +782,30 @@ class GameEngine {
           u.state = "walk";
           let destX = u.x;
 
-          if (u.team === "player") {
-            if (this.playerStance === "attack") {
-              destX = GAME_CONFIG.AI_STATUE_X;
-            } else {
-              destX = this.playerRallyX;
-            }
+          // Aggro check: if there is a nearby enemy unit within aggro range, engage it
+          if (!targetStatue && target && minDist <= GAME_CONFIG.AGGRO_RANGE) {
+            destX = target.x;
           } else {
-            if (this.aiStance === "attack") {
-              destX = GAME_CONFIG.PLAYER_STATUE_X;
+            // Default stance-based destination
+            if (u.team === "player") {
+              if (this.playerStance === "attack") {
+                destX = GAME_CONFIG.AI_STATUE_X;
+              } else {
+                destX = this.playerRallyX;
+              }
             } else {
-              destX = GAME_CONFIG.AI_STATUE_X - 100;
+              if (this.aiStance === "attack") {
+                destX = GAME_CONFIG.PLAYER_STATUE_X;
+              } else {
+                destX = GAME_CONFIG.AI_STATUE_X - 100;
+              }
             }
           }
 
           u.facing = destX > u.x ? 1 : -1;
-          u.x += finalSpeed * u.facing;
+          const distToDest = Math.abs(destX - u.x);
+          const step = Math.min(finalSpeed, distToDest);
+          u.x += step * u.facing;
 
           if (Math.random() < 0.08) {
             this.spawnDust(u.x - u.facing * 10, groundLevel - 5, -u.facing * 0.5, -0.2, u.type === "giant" ? 10 : 5);
